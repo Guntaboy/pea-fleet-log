@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>บันทึกการใช้รถราชการและรถ EV กฟภ.</title>
+  <style>
+    :root {
+      --pea-purple: #6a1b9a;
+      --pea-purple-dark: #4a148c;
+      --pea-purple-light: #f3e5f5;
+      --pea-gold: #f9a825;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--pea-purple-dark), var(--pea-purple));
+      color: #fff;
+      padding: 18px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-row {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-title p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    main {
+      max-width: 600px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--pea-purple-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--pea-purple-light);
+      color: var(--pea-purple-dark);
+    }
+
+    .badge.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--pea-purple);
+      box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.12);
+    }
+
+    .distance-box {
+      background: var(--pea-purple-light);
+      border: 1.5px dashed var(--pea-purple);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .distance-box span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pea-purple-dark);
+    }
+
+    .distance-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--pea-purple-dark);
+    }
+
+    .distance-value.invalid {
+      color: var(--danger);
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pea-purple), var(--pea-purple-dark));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(106, 27, 154, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .log-plate {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--pea-purple-dark);
+    }
+
+    .log-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 16px 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 18px;
+      padding: 18px 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--pea-purple-dark);
+    }
+
+    pre.code-box {
+      background: #111827;
+      color: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div class="header-title">
+        <h1>บันทึกการใช้รถราชการ / EV กฟภ.</h1>
+        <p>PEA Fleet &amp; Energy Log</p>
+      </div>
+      <button type="button" class="icon-btn" id="openSettingsBtn">⚙️ ตั้งค่า Sheet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-title">
+        <span>📝 บันทึกการเดินทาง</span>
+        <span class="badge warn" id="sheetStatusBadge">ยังไม่เชื่อม Google Sheets</span>
+      </div>
+
+      <form id="fleetForm" class="form-grid" novalidate>
+        <div class="row-2">
+          <div class="field">
+            <label for="vehicleType">ประเภทรถ</label>
+            <select id="vehicleType" required>
+              <option value="EV">รถไฟฟ้า (EV)</option>
+              <option value="น้ำมัน">รถราชการ (น้ำมัน)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="plate">ทะเบียนรถ *</label>
+            <input type="text" id="plate" placeholder="เช่น 1กข-1234" required />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="driver">ผู้ใช้รถ *</label>
+            <input type="text" id="driver" placeholder="ชื่อ-นามสกุล" required />
+          </div>
+          <div class="field">
+            <label for="destination">จุดหมาย *</label>
+            <input type="text" id="destination" placeholder="เช่น กฟน.1 / หน้างาน" required />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="odoBefore">ไมล์ก่อนใช้ (กม.) *</label>
+            <input type="number" id="odoBefore" inputmode="decimal" min="0" step="0.1" placeholder="0" required />
+          </div>
+          <div class="field">
+            <label for="odoAfter">ไมล์หลังใช้ (กม.) *</label>
+            <input type="number" id="odoAfter" inputmode="decimal" min="0" step="0.1" placeholder="0" required />
+          </div>
+        </div>
+
+        <div class="distance-box">
+          <span>ระยะทางรวมอัตโนมัติ</span>
+          <span class="distance-value" id="distanceDisplay">0.0 กม.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="energyCost">ค่าพลังงาน (บาท)</label>
+            <input type="number" id="energyCost" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="0" />
+          </div>
+          <div class="field">
+            <label for="note">หมายเหตุ</label>
+            <input type="text" id="note" placeholder="เช่น ชาร์จไฟ / เติมดีเซล" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">บันทึกและส่งข้อมูล</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>📋 ประวัติการบันทึกล่าสุด</span>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="exportCsvBtn">ส่งออก CSV</button>
+          <button type="button" class="btn-secondary" id="clearLogsBtn">ล้างประวัติ</button>
+        </div>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ ตั้งค่า Google Apps Script (Code.gs)</h2>
+        <button type="button" class="btn-secondary" id="closeSettingsBtn">ปิด</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="webAppUrl">Apps Script Web App URL</label>
+          <input type="url" id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="saveSettingsBtn">บันทึก URL</button>
+        </div>
+        <div>
+          <p style="font-size: 0.85rem; margin: 8px 0 4px; font-weight: 600;">
+            โค้ดตัวอย่างสำหรับวางใน Google Apps Script (Code.gs):
+          </p>
+          <pre class="code-box" id="codeGsSnippet">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "วันที่เวลา", "ประเภทรถ", "ทะเบียน", "ผู้ใช้",
+      "จุดหมาย", "ไมล์ก่อน", "ไมล์หลัง", "ระยะทางรวม (กม.)",
+      "ค่าพลังงาน (บาท)", "หมายเหตุ"
+    ]);
+  }
+  sheet.appendRow([
+    data.timestamp, data.vehicleType, data.plate, data.driver,
+    data.destination, data.odoBefore, data.odoAfter, data.distance,
+    data.energyCost, data.note
+  ]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          <button type="button" class="btn-secondary" id="copyCodeBtn">คัดลอกโค้ด Code.gs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_URL_KEY = "pea_fleet_webapp_url";
+    const STORAGE_LOGS_KEY = "pea_fleet_logs_v1";
+
+    const form = document.getElementById("fleetForm");
+    const odoBeforeInput = document.getElementById("odoBefore");
+    const odoAfterInput = document.getElementById("odoAfter");
+    const distanceDisplay = document.getElementById("distanceDisplay");
+    const sheetStatusBadge = document.getElementById("sheetStatusBadge");
+    const webAppUrlInput = document.getElementById("webAppUrl");
+    const logList = document.getElementById("logList");
+    const submitBtn = document.getElementById("submitBtn");
+    const settingsModal = document.getElementById("settingsModal");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+
+    function getWebAppUrl() {
+      return (localStorage.getItem(STORAGE_URL_KEY) || "").trim();
+    }
+
+    function updateStatusBadge() {
+      const url = getWebAppUrl();
+      if (url) {
+        sheetStatusBadge.textContent = "เชื่อมต่อ Google Sheets แล้ว";
+        sheetStatusBadge.className = "badge ok";
+      } else {
+        sheetStatusBadge.textContent = "บันทึกในเครื่อง (ยังไม่ตั้งค่า Sheet)";
+        sheetStatusBadge.className = "badge warn";
+      }
+    }
+
+    function calcDistance() {
+      const before = parseFloat(odoBeforeInput.value);
+      const after = parseFloat(odoAfterInput.value);
+      if (isNaN(before) || isNaN(after)) {
+        distanceDisplay.textContent = "0.0 กม.";
+        distanceDisplay.classList.remove("invalid");
+        return null;
+      }
+      const diff = after - before;
+      if (diff < 0) {
+        distanceDisplay.textContent = "ไมล์หลังต้องมากกว่าไมล์ก่อน";
+        distanceDisplay.classList.add("invalid");
+        return -1;
+      }
+      distanceDisplay.textContent = diff.toFixed(1) + " กม.";
+      distanceDisplay.classList.remove("invalid");
+      return Number(diff.toFixed(1));
+    }
+
+    odoBeforeInput.addEventListener("input", calcDistance);
+    odoAfterInput.addEventListener("input", calcDistance);
+
+    function loadLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+    }
+
+    function renderLogs() {
+      const logs = loadLogs();
+      if (logs.length === 0) {
+        logList.innerHTML = '<div class="empty-state">ยังไม่มีรายการบันทึก</div>';
+        return;
+      }
+      logList.innerHTML = logs
+        .slice(0, 20)
+        .map(
+          (item) => `
+          <div class="log-item">
+            <div class="log-top">
+              <span class="log-plate">${escapeHtml(item.plate)} (${escapeHtml(item.vehicleType)})</span>
+              <span class="badge ${item.synced ? "ok" : "warn"}">${item.synced ? "ส่ง Sheet แล้ว" : "ในเครื่อง"}</span>
+            </div>
+            <div class="log-meta">
+              <span>👤 ${escapeHtml(item.driver)}</span>
+              <span>📍 ${escapeHtml(item.destination)}</span>
+              <span>📏 ${item.distance} กม. (${item.odoBefore} → ${item.odoAfter})</span>
+              <span>⚡ ${Number(item.energyCost || 0).toFixed(2)} บ.</span>
+            </div>
+            <div class="log-meta" style="margin-top:4px;">
+              <span>🕒 ${escapeHtml(item.timestamp)}</span>
+              ${item.note ? `<span>📝 ${escapeHtml(item.note)}</span>` : ""}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const plate = document.getElementById("plate").value.trim();
+      const driver = document.getElementById("driver").value.trim();
+      const destination = document.getElementById("destination").value.trim();
+      const vehicleType = document.getElementById("vehicleType").value;
+      const odoBefore = parseFloat(odoBeforeInput.value);
+      const odoAfter = parseFloat(odoAfterInput.value);
+      const energyCost = parseFloat(document.getElementById("energyCost").value || "0");
+      const note = document.getElementById("note").value.trim();
+
+      if (!plate || !driver || !destination || isNaN(odoBefore) || isNaN(odoAfter)) {
+        showToast("กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน");
+        return;
+      }
+
+      const distance = calcDistance();
+      if (distance === null || distance < 0) {
+        showToast("กรุณาตรวจสอบเลขไมล์ก่อน-หลังให้ถูกต้อง");
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toLocaleString("th-TH"),
+        vehicleType,
+        plate,
+        driver,
+        destination,
+        odoBefore,
+        odoAfter,
+        distance,
+        energyCost: isNaN(energyCost) ? 0 : energyCost,
+        note,
+        synced: false
+      };
+
+      const url = getWebAppUrl();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังบันทึก...";
+
+      if (url) {
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          payload.synced = true;
+          showToast("บันทึกและส่งเข้า Google Sheets สำเร็จ");
+        } catch (err) {
+          showToast("ส่งเข้า Sheet ไม่สำเร็จ แต่บันทึกในเครื่องแล้ว");
+        }
+      } else {
+        showToast("บันทึกข้อมูลในเครื่องเรียบร้อย");
+      }
+
+      const logs = loadLogs();
+      logs.unshift(payload);
+      saveLogs(logs);
+      renderLogs();
+
+      form.reset();
+      document.getElementById("energyCost").value = "0";
+      calcDistance();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "บันทึกและส่งข้อมูล";
+    });
+
+    // Settings modal
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      webAppUrlInput.value = getWebAppUrl();
+      settingsModal.classList.add("open");
+    });
+
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove("open");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_URL_KEY, webAppUrlInput.value.trim());
+      updateStatusBadge();
+      settingsModal.classList.remove("open");
+      showToast("บันทึก URL เรียบร้อยแล้ว");
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      const code = document.getElementById("codeGsSnippet").textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("คัดลอกโค้ด Code.gs แล้ว");
+      } catch {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกคัดลอกเอง");
+      }
+    });
+
+    document.getElementById("clearLogsBtn").addEventListener("click", () => {
+      if (confirm("ต้องการล้างประวัติที่บันทึกไว้ในเครื่องทั้งหมดหรือไม่?")) {
+        localStorage.removeItem(STORAGE_LOGS_KEY);
+        renderLogs();
+        showToast("ล้างประวัติแล้ว");
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const logs = loadLogs();
+      if (logs.length === 0) {
+        showToast("ไม่มีข้อมูลสำหรับส่งออก");
+        return;
+      }
+      const headers = ["วันที่เวลา", "ประเภทรถ", "ทะเบียน", "ผู้ใช้", "จุดหมาย", "ไมล์ก่อน", "ไมล์หลัง", "ระยะทางรวม (กม.)", "ค่าพลังงาน (บาท)", "หมายเหตุ"];
+      const rows = logs.map((l) => [
+        l.timestamp, l.vehicleType, l.plate, l.driver, l.destination,
+        l.odoBefore, l.odoAfter, l.distance, l.energyCost, l.note
+      ].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pea-fleet-log.csv";
+      a.click();
+    });
+
+    updateStatusBadge();
+    renderLogs();
+  </script>
+</body>
+</html>
